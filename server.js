@@ -8,11 +8,12 @@ app.use(express.json());
 
 // ================= MONGODB =================
 mongoose
-  .connect(process.env.MONGODB_URL || "mongodb://127.0.0.1:27017/exam_system")
+  .connect(process.env.MONGODB_URL || "mongodb://127.0.0.1:27017/exam_system", { dbName: process.env.DB_NAME || "exam_system" })
   .then(async () => {
     console.log("MongoDB connected");
     await seedQuestions();
-  });
+  })
+  .catch((err) => console.error("MongoDB connection error:", err.message));
 
 // ================= SCHEMA =================
 const QuestionSchema = new mongoose.Schema({
